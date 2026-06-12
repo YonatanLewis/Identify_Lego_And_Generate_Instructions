@@ -1,0 +1,39 @@
+# Virtual environment (do NOT upload — recreate at school with:
+#   python -m venv .venv ; .venv\Scripts\activate ; pip install -r requirements.txt)
+.venv/
+venv/
+env/
+
+# Claude Code working files
+.claude/
+
+# Python cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+
+# Training images and datasets (large, only needed for retraining — not for running the demo)
+data/images/
+data/legoPartsDataset/
+
+# Reports and backup models
+reports/
+*BACKUP*.pt
+
+# Runtime debug images written by the app
+debug_*.jpg
+debug_*.png
+
+# Webapp runtime folders (user uploads / annotations)
+# NOTE: a few sample test images are force-added so the UI can be demoed
+webapp/_uploads/
+webapp/_annot/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env

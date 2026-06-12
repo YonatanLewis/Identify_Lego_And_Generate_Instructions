@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>LEGO Part Identifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>LEGO Part Identifier</h1>
+    <p>Upload a LEGO part image → get predicted part number + reference images.</p>
+
+    <form method="POST" enctype="multipart/form-data" class="card">
+      <input type="file" name="image" accept="image/*" required>
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if error %}
+      <div class="card error">{{ error }}</div>
+    {% endif %}
+
+    {% if upload_url %}
+      <div class="card">
+        <h2>Your uploaded image</h2>
+        <img src="{{ upload_url }}" style="max-width: 320px; border-radius: 10px; border: 1px solid #22304e;">
+      </div>
+    {% endif %}
+
+    {% if prediction %}
+      <div class="card">
+        <h2>Prediction: {{ prediction.part }}</h2>
+        <p>Confidence: {{ (prediction.prob * 100) | round(2) }}%</p>
+
+        <h3>Top 5 with reference images</h3>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+          {% for item in topk %}
+            <div style="display:flex; gap:12px; align-items:center; padding:10px; border:1px solid #22304e; border-radius:12px;">
+              <img src="{{ item.ref_url }}" style="width:72px; height:72px; object-fit:cover; border-radius:10px; border:1px solid #22304e;">
+              <div>
+                <div style="font-weight:700; font-size:16px;">{{ item.part }}</div>
+                <div style="opacity:0.9;">{{ (item.prob * 100) | round(2) }}%</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
