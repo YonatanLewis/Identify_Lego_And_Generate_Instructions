@@ -37,3 +37,7 @@ Thumbs.db
 
 # Local secrets
 .env
+
+# Local backup of full dataset index (sample index is committed instead)
+data/real_index_full.csv
+_sample_files.txt
